@@ -98,4 +98,6 @@ alias mosh="LC_CTYPE=en_US.UTF-8 LC_ALL=en_US.UTF-8 mosh"
 
 test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh"
 
-. /opt/homebrew/opt/asdf/libexec/asdf.sh
+# asdf >= 0.15 no longer ships libexec/asdf.sh; shims-based setup instead
+export PATH="${ASDF_DATA_DIR:-$HOME/.asdf}/shims:$PATH"
+
